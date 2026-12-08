@@ -1,4 +1,4 @@
-# Projeto 04 — Retorno da educação (equação de Mincer) com dados em painel
+# Retorno da educação (equação de Mincer) com dados em painel
 # Dados: Wages (pacote plm), 595 indivíduos, 1976–1982, sem download.
 # Pergunta: quanto um ano a mais de escolaridade aumenta o log do salário?
 library(plm)

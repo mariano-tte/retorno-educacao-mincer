@@ -1,13 +1,44 @@
-# 04 — Retorno da educação (equação de Mincer)
+# Retorno da educação (equação de Mincer)
 
-**Pergunta:** quanto um ano a mais de escolaridade aumenta o salário?
-**Dados:** Wages (pacote `plm`): 595 indivíduos, 1976–1982, sem download.
-**Método:** regressão de log do salário por escolaridade, experiência, experiência ao quadrado e controles; erros-padrão robustos (HC1).
+Estimativa do retorno salarial de um ano adicional de escolaridade, a partir da equação minceriana.
 
-**Resultados**
-- Cada ano adicional de escolaridade está associado a **5,7%** a mais de salário (IC95%: 5,2% a 6,2%).
+## Pergunta
+
+Quanto um ano a mais de escolaridade está associado a um aumento no salário?
+
+## Dados
+
+Painel `Wages` (pacote `plm`): 595 indivíduos norte-americanos observados entre 1976 e 1982. Não requer download.
+
+## Metodologia
+
+- Regressão do log do salário/hora sobre anos de escolaridade, experiência, experiência ao quadrado e controles (localização, estado civil, sindicalização, cor, tipo de ocupação, horas trabalhadas).
+- Erros-padrão robustos à heterocedasticidade (HC1).
+- Intervalo de confiança de 95% para o coeficiente de escolaridade.
+
+## Resultados
+
+- Cada ano adicional de escolaridade está associado a **5,7%** a mais de salário (IC 95%: 5,2% a 6,2%).
 - Tabela completa em `saidas/regressao_mincer.csv`.
 
-**Limite:** a regressão mostra associação, não causa. Não há controle de habilidade inata.
+## Limitações
 
-**Como rodar:** `Rscript analise.R`.
+- Associação, não causalidade: pessoas com mais escolaridade podem ter mais habilidade ou mais apoio familiar, fatores que não estão no modelo.
+- Usa uma única observação por indivíduo-ano e não trata viés de seleção.
+
+## Estrutura
+
+- `analise.R`: script completo.
+- `saidas/`: tabela de coeficientes com erros robustos.
+
+## Como reproduzir
+
+Requer R e os pacotes `plm`, `sandwich` e `lmtest`.
+
+```r
+install.packages(c("plm", "sandwich", "lmtest"))
+```
+
+```bash
+Rscript analise.R
+```
