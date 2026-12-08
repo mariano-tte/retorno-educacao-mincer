@@ -12,7 +12,7 @@ Painel `Wages` (pacote `plm`): 595 indivíduos norte-americanos observados entre
 
 ## Metodologia
 
-- Regressão do log do salário/hora sobre anos de escolaridade, experiência, experiência ao quadrado e controles (localização, estado civil, sindicalização, cor, tipo de ocupação, horas trabalhadas).
+- Regressão do log do salário/hora sobre anos de escolaridade, experiência, experiência ao quadrado e controles (região, área metropolitana, estado civil, sindicalização, cor, ocupação de colarinho azul, semanas trabalhadas).
 - Erros-padrão robustos à heterocedasticidade (HC1).
 - Intervalo de confiança de 95% para o coeficiente de escolaridade.
 
@@ -24,7 +24,7 @@ Painel `Wages` (pacote `plm`): 595 indivíduos norte-americanos observados entre
 ## Limitações
 
 - Associação, não causalidade: pessoas com mais escolaridade podem ter mais habilidade ou mais apoio familiar, fatores que não estão no modelo.
-- Usa uma única observação por indivíduo-ano e não trata viés de seleção.
+- Estimação por MQO agrupado, sem efeitos fixos de indivíduo; não trata viés de seleção.
 
 ## Estrutura
 
